@@ -1,15 +1,16 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni2018" format="2">
-  <advance width="240"/>
+  <advance width="228"/>
   <unicode hex="2018"/>
   <outline>
     <contour>
-      <point x="57" y="540" type="line"/>
-      <point x="57" y="623" type="line"/>
-      <point x="110" y="745" type="line"/>
-      <point x="190" y="716" type="line"/>
-      <point x="143" y="608" type="line"/>
-      <point x="143" y="540" type="line"/>
+      <point x="66" y="567" type="line"/>
+      <point x="66" y="653" type="line"/>
+      <point x="127" y="747" type="line"/>
+      <point x="158" y="735" type="line"/>
+      <point x="122" y="658" type="line"/>
+      <point x="153" y="658" type="line"/>
+      <point x="153" y="567" type="line"/>
     </contour>
   </outline>
 </glyph>

@@ -6,8 +6,8 @@
     <contour>
       <point x="46" y="140" type="line"/>
       <point x="179" y="287" type="line"/>
-      <point x="46" y="434" type="line"/>
-      <point x="136" y="504" type="line"/>
+      <point x="46" y="432" type="line"/>
+      <point x="136" y="502" type="line"/>
       <point x="333" y="287" type="line"/>
       <point x="136" y="70" type="line"/>
     </contour>

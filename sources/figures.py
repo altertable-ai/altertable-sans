@@ -27,7 +27,7 @@ def add_figures(drawings, outline, stroke):
             shifted = affinity.translate(shape, xoff=bearing - shape.bounds[0])
             drawings[char + '.pnum'] = (round(shifted.bounds[2] + bearing), shifted)
     width, one = drawings['1']
-    foot = outline('M125 0 H515', stroke)
+    foot = outline('M125 0 H485', stroke)
     drawings['1'] = (width, unary_union([one, foot]))
 
 

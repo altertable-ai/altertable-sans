@@ -7,7 +7,8 @@ from pathlib import Path
 
 from fontTools.ttLib import TTFont
 import uharfbuzz as hb
-from shapely.geometry import Polygon, LineString
+from shapely.geometry import LineString
+from proof_geometry import contours
 
 ROOT = Path(__file__).resolve().parent
 MARKS = '\u0300\u0301\u0302\u0303\u0304\u0306\u0307\u0308\u030a\u030b\u030c\u0326\u0327\u0328'
@@ -33,16 +34,6 @@ def shape(path, text, features=None):
     hb.shape(font, buf, features)
     return [(i.codepoint, p.x_advance, p.x_offset, p.y_offset)
             for i, p in zip(buf.glyph_infos, buf.glyph_positions)]
-
-
-def contours(font, glyph_name):
-    glyph = font['glyf'][glyph_name]
-    coordinates, ends, _ = glyph.getCoordinates(font['glyf'])
-    polygons, start = [], 0
-    for end in ends:
-        polygons.append(Polygon(coordinates[start:end + 1]))
-        start = end + 1
-    return polygons
 
 
 class LatinRegression(unittest.TestCase):

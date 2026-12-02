@@ -3,10 +3,10 @@
   <unicode hex="0307"/>
   <outline>
     <contour>
-      <point x="-19" y="0" type="line"/>
-      <point x="-65" y="0" type="line"/>
-      <point x="-50" y="80" type="line"/>
-      <point x="-5" y="80" type="line"/>
+      <point x="-73" y="0" type="line"/>
+      <point x="-62" y="62" type="line"/>
+      <point x="0" y="62" type="line"/>
+      <point x="-11" y="0" type="line"/>
     </contour>
   </outline>
 </glyph>

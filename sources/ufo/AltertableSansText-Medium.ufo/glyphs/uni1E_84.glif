@@ -21,16 +21,16 @@
       <point x="677" y="213" type="line"/>
     </contour>
     <contour>
-      <point x="406" y="845" type="line"/>
-      <point x="406" y="765" type="line"/>
-      <point x="341" y="765" type="line"/>
-      <point x="341" y="845" type="line"/>
+      <point x="423" y="765" type="line"/>
+      <point x="345" y="765" type="line"/>
+      <point x="345" y="843" type="line"/>
+      <point x="423" y="843" type="line"/>
     </contour>
     <contour>
-      <point x="606" y="845" type="line"/>
-      <point x="606" y="765" type="line"/>
-      <point x="541" y="765" type="line"/>
-      <point x="541" y="845" type="line"/>
+      <point x="601" y="765" type="line"/>
+      <point x="523" y="765" type="line"/>
+      <point x="523" y="843" type="line"/>
+      <point x="601" y="843" type="line"/>
     </contour>
   </outline>
 </glyph>

@@ -2,22 +2,14 @@
 from pathlib import Path
 import unittest
 from fontTools.ttLib import TTFont
-from shapely.geometry import Polygon
+from proof_geometry import contours
 from test_latin import shape
 
 ROOT = Path(__file__).resolve().parent
 
 
 def counters(font, char):
-    glyph = font['glyf'][font.getBestCmap()[ord(char)]]
-    coordinates, ends, _ = glyph.getCoordinates(font['glyf'])
-    result, start = [], 0
-    for end in ends:
-        polygon = Polygon(coordinates[start:end + 1])
-        if polygon.exterior.is_ccw:
-            result.append(polygon)
-        start = end + 1
-    return result
+    return [ring for ring in contours(font, font.getBestCmap()[ord(char)]) if ring.exterior.is_ccw]
 
 
 class Readability(unittest.TestCase):
@@ -40,12 +32,13 @@ class Readability(unittest.TestCase):
         glyph = font['glyf'][name]
         self.assertGreaterEqual(font['hmtx'][name][0] - glyph.xMax + glyph.xMin, 96)
 
-    def test_regular_g_has_room_in_upper_counter(self):
+    def test_regular_g_has_an_open_single_storey_bowl(self):
         font = TTFont(ROOT / 'fonts' / 'AltertableSansText-Regular.ttf')
         holes = counters(font, 'g')
-        self.assertEqual(len(holes), 2)
-        upper = max(holes, key=lambda hole: hole.centroid.y)
-        self.assertGreaterEqual(upper.bounds[2] - upper.bounds[0], 220)
+        self.assertEqual(len(holes), 1)
+        x0, y0, x1, y1 = holes[0].bounds
+        self.assertGreaterEqual(x1-x0, 240)
+        self.assertGreaterEqual(y1-y0, 300)
 
     def test_stem_letter_spacing_stays_balanced_across_weights(self):
         # Stem-to-stem whitespace must not collapse as strokes get heavier.

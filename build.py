@@ -1,8 +1,7 @@
-"""Build Altertable Sans proofing fonts from original centerline sources."""
+"""Build the static Altertable Sans family from its original outlines and centerlines."""
 from pathlib import Path
 import json
 import math
-import unicodedata
 
 from fontTools.fontBuilder import FontBuilder
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
@@ -16,13 +15,16 @@ from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
 
 from sources.figures import add_figures, features as figure_features
+from sources.quadratics import draw_ring
+from sources.punctuation import add_punctuation
 from sources.font_metadata import COPYRIGHT, VERSION, finish_metadata
 from sources.ufo_export import export_ufo
 from sources.italics import ITALIC_GLYPHS
 from sources.latin import LATIN, extend_latin
 from sources.marks import add_accents, features as mark_features
 from sources.glyphs import GLYPHS, EXTRA, PATH_WEIGHTS
-from sources.spacing import SIDEBEARINGS, KERNING, optical_weights, kerning_for_style
+from sources.lowercase import interpolate_outline
+from sources.spacing import SIDEBEARINGS, KERNING, optical_weights, expanded_kerning
 from sources.symbols import SYMBOLS, SYMBOL_WEIGHTS, SPACE_WIDTHS
 
 ROOT = Path(__file__).resolve().parent
@@ -66,7 +68,7 @@ class FlattenPen(BasePen):
     def _endPath(self):
         # A sampled chord only approximates a curve's endpoint tangent. Project
         # the adjacent sample onto the true tangent so open stroke caps keep
-        # their intended angle (notably the vertical cut on the tail of y).
+        # their intended angle.
         if len(self.points) > 2 and self.points[0] != self.points[-1]:
             for endpoint, neighbor, control in ((0, 1, self.start_control),
                                                 (-1, -2, self.end_control)):
@@ -81,25 +83,30 @@ class FlattenPen(BasePen):
         self.points = []
 
 
-def outline(path, stroke, path_weights=(), lower_loop_shift=0):
+def outline(path, stroke, path_weights=()):
     pen = FlattenPen()
+    if isinstance(path, tuple):
+        return interpolate_outline(path, stroke, pen)
     parse_path(path, pen)
     horizontal_stroke = stroke * 0.92
-    terminal_heights = {0: 0, 510: 540, 690: 720, 730: 760, -210: -220}
+    terminal_heights = {0: 0, 510: 540, 665: 665, 690: 720, 730: 760, -210: -220}
 
     def vertical_position(y):
         if y <= 510:
-            return y * (540 - horizontal_stroke) / 510 + horizontal_stroke / 2
+            scale = (540 - horizontal_stroke) / 510
+            mapped = y*scale + horizontal_stroke/2
+            if y > 390:
+                # Meet the ascender zone with a continuous tangent. A hard
+                # change of slope here puts a kink in O and other tall bowls.
+                t = (y-390)/120
+                mapped += (1-scale)*120*t*t*(t-1)
+            return mapped
         return 540 - horizontal_stroke / 2 + y - 510
 
     shapes = []
     for path_index, points in enumerate(pen.paths):
         if len(points) < 2:
             continue
-        if lower_loop_shift and path_index == 3:
-            points = [(x, y - lower_loop_shift) for x, y in points]
-        elif lower_loop_shift and path_index == 2:
-            points = [(x, y - lower_loop_shift * (245 - y) / 220) for x, y in points]
         mapped = [(x, vertical_position(y)) for x, y in points]
         lower, upper = -10000, 10000
         if points[0] != points[-1]:
@@ -131,25 +138,15 @@ def glyph_name(char):
 
 def tt_glyph(shape):
     pen = TTGlyphPen(None)
-    # Quantize topology as a whole, not each vertex independently: rounding a
-    # narrow corner pointwise can create self-intersections or reversed edges.
-    shape = set_precision(shape, grid_size=1)
+    # Keep sub-unit curvature during fitting. Remove coincident boolean seams
+    # before choosing knots, then round the final on/off-curve points together.
+    shape = set_precision(shape, grid_size=.001).simplify(.001)
     if not shape.is_empty:
         polygons = [shape] if shape.geom_type == 'Polygon' else shape.geoms
         for polygon in polygons:
             polygon = orient(polygon, sign=-1)
             for ring in [polygon.exterior, *polygon.interiors]:
-                points = []
-                for x, y in ring.coords[:-1]:
-                    point = (round(x), round(y))
-                    if not points or point != points[-1]:
-                        points.append(point)
-                if len(set(points)) < 3:
-                    raise ValueError('Degenerate contour after grid rounding')
-                pen.moveTo(points[0])
-                for point in points[1:]:
-                    pen.lineTo(point)
-                pen.closePath()
+                draw_ring(pen, ring)
     return pen.glyph()
 
 
@@ -161,10 +158,10 @@ def build(optical, weight=400, italic=False):
     alternates = ITALIC_GLYPHS if italic else {}
     drawings = {
         char: (width, outline(path, stroke, optical_weights(char, weight, italic,
-                              () if char in alternates else (PATH_WEIGHTS | SYMBOL_WEIGHTS).get(char, ())),
-                              max(0, (stroke - 90) * 1.1) if char == 'g' and not italic else 0))
+                              () if char in alternates else (PATH_WEIGHTS | SYMBOL_WEIGHTS).get(char, ()))))
         for char, (width, path) in (GLYPHS | EXTRA | SYMBOLS | LATIN | alternates).items()
     }
+    add_punctuation(drawings, stroke)
     width, one = drawings['1']
     drawings['1'] = (width, one.intersection(box(-10000, -10000, 10000, 720)))
     for char in 'VWvw':
@@ -184,7 +181,7 @@ def build(optical, weight=400, italic=False):
         drawings[char] = (350, Point(175, 300).buffer(radius, quad_segs=32))
     # The default zero remains tabular but gains an identifier dot.
     width, zero = drawings['0']
-    drawings['0'] = (width, unary_union([zero, Point(width/2, 360).buffer(max(32, stroke*.3), quad_segs=16)]))
+    drawings['0'] = (width, unary_union([zero, Point(width/2, 360).buffer(24 + stroke*.16, quad_segs=16)]))
     extend_latin(drawings, outline, stroke)
     compositions = add_accents(drawings, outline, stroke)
     attachment_features = mark_features(drawings, compositions, italic, tracking, glyph_name)
@@ -203,7 +200,9 @@ def build(optical, weight=400, italic=False):
         shape = affinity.translate(shape, xoff=tracking / 2)
         name = glyph_name(char)
         glyphs[name] = tt_glyph(shape)
-        metrics[name] = (width + tracking if width else 0, round(shape.bounds[0]) if not shape.is_empty else 0)
+        glyph = glyphs[name]
+        left = min(x for x, _ in glyph.coordinates) if glyph.numberOfContours else 0
+        metrics[name] = (width + tracking if width else 0, left)
 
     fb = FontBuilder(1000, isTTF=True)
     fb.setupGlyphOrder(list(glyphs))
@@ -231,7 +230,7 @@ def build(optical, weight=400, italic=False):
                                'Version 1.1. This license is available with a FAQ at: '
                                'https://openfontlicense.org'),
         'licenseInfoURL': 'https://openfontlicense.org',
-        'description': 'Original experimental proofing font. Not production-ready.',
+        'description': 'Broad grotesk for interfaces and editorial typography, with open counters and tabular figures.',
     })
     # Win clipping bounds include two stacked marks; typographic line metrics stay fixed.
     fb.setupOS2(sTypoAscender=1000, sTypoDescender=-280, sTypoLineGap=0,
@@ -241,16 +240,9 @@ def build(optical, weight=400, italic=False):
                 fsSelection=(0x81 | (0x20 if weight == 700 else 0)) if italic else (0xA0 if weight == 700 else 0xC0))
     fb.setupPost(italicAngle=-10 if italic else 0)
     fb.setupMaxp()
-    # Propagate the seed pairs to their precomposed accented counterparts.
-    groups = {}
-    for char in drawings:
-        base = unicodedata.normalize('NFD', char)[0]
-        groups.setdefault(base, []).append(char)
-    rules = []
-    for (left, right), value in kerning_for_style(weight, italic).items():
-        for lchar in groups[left]:
-            for rchar in groups[right]:
-                rules.append(f'pos {glyph_name(lchar)} {glyph_name(rchar)} {value};')
+    pairs = expanded_kerning(drawings, weight, italic, tracking)
+    rules = [f'pos {glyph_name(left)} {glyph_name(right)} {value};'
+             for (left, right), value in pairs.items()]
     feature_text = ('languagesystem DFLT dflt;\n'
                                  'languagesystem latn dflt;\nfeature kern {\nlookupflag IgnoreMarks;\n'
                                  + '\n'.join(rules) + '\n} kern;\n' + attachment_features + figure_features(glyph_name))

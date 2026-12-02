@@ -22,8 +22,6 @@
       <point x="177" y="79" type="line"/>
       <point x="545" y="79" type="line"/>
       <point x="545" y="0" type="line"/>
-      <point x="127" y="0" type="line"/>
-      <point x="79" y="0" type="line"/>
     </contour>
     <contour>
       <point x="310" y="765" type="line"/>

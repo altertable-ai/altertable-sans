@@ -68,10 +68,6 @@
       <string>uni0037</string>
       <string>uni0038</string>
       <string>uni0039</string>
-      <string>uni002E</string>
-      <string>uni002C</string>
-      <string>uni003A</string>
-      <string>uni003B</string>
       <string>uni0021</string>
       <string>uni003F</string>
       <string>uni002D</string>
@@ -104,12 +100,6 @@
       <string>uni2013</string>
       <string>uni2014</string>
       <string>uni2212</string>
-      <string>uni2018</string>
-      <string>uni2019</string>
-      <string>uni201C</string>
-      <string>uni201D</string>
-      <string>uni2026</string>
-      <string>uni00B7</string>
       <string>uni00A3</string>
       <string>uni20AC</string>
       <string>uni00D7</string>
@@ -136,9 +126,6 @@
       <string>uni00BB</string>
       <string>uni01B7</string>
       <string>uni0292</string>
-      <string>uni02BB</string>
-      <string>uni201A</string>
-      <string>uni201E</string>
       <string>uni2039</string>
       <string>uni203A</string>
       <string>uni00C6</string>
@@ -158,6 +145,19 @@
       <string>uni2020</string>
       <string>uni2021</string>
       <string>uni00A7</string>
+      <string>uni002E</string>
+      <string>uni002C</string>
+      <string>uni003A</string>
+      <string>uni003B</string>
+      <string>uni00B7</string>
+      <string>uni2026</string>
+      <string>uni2018</string>
+      <string>uni201C</string>
+      <string>uni2019</string>
+      <string>uni201D</string>
+      <string>uni201A</string>
+      <string>uni201E</string>
+      <string>uni02BB</string>
       <string>uni00A0</string>
       <string>uni2007</string>
       <string>uni2000</string>
@@ -412,20 +412,20 @@
       <string>uni02DC</string>
       <string>uni02DD</string>
       <string>uni25CC</string>
-      <string>uni0300</string>
-      <string>uni0301</string>
       <string>uni0302</string>
       <string>uni0303</string>
-      <string>uni0308</string>
-      <string>uni030A</string>
       <string>uni0327</string>
       <string>uni030C</string>
       <string>uni0304</string>
       <string>uni0306</string>
-      <string>uni0307</string>
       <string>uni030B</string>
       <string>uni0326</string>
       <string>uni0328</string>
+      <string>uni0301</string>
+      <string>uni0300</string>
+      <string>uni030A</string>
+      <string>uni0307</string>
+      <string>uni0308</string>
       <string>uni0030.pnum</string>
       <string>uni0031.pnum</string>
       <string>uni0032.pnum</string>

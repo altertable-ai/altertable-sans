@@ -3,16 +3,16 @@
   <unicode hex="0308"/>
   <outline>
     <contour>
-      <point x="-127" y="0" type="line"/>
-      <point x="-127" y="80" type="line"/>
-      <point x="-73" y="80" type="line"/>
-      <point x="-73" y="0" type="line"/>
+      <point x="-124" y="69" type="line"/>
+      <point x="-54" y="69" type="line"/>
+      <point x="-54" y="0" type="line"/>
+      <point x="-124" y="0" type="line"/>
     </contour>
     <contour>
-      <point x="73" y="0" type="line"/>
-      <point x="73" y="80" type="line"/>
-      <point x="127" y="80" type="line"/>
-      <point x="127" y="0" type="line"/>
+      <point x="54" y="69" type="line"/>
+      <point x="124" y="69" type="line"/>
+      <point x="124" y="0" type="line"/>
+      <point x="54" y="0" type="line"/>
     </contour>
   </outline>
 </glyph>

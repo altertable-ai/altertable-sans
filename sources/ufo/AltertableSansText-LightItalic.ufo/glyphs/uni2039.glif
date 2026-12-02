@@ -6,9 +6,9 @@
     <contour>
       <point x="196" y="69" type="line"/>
       <point x="53" y="289" type="line"/>
-      <point x="274" y="508" type="line"/>
-      <point x="325" y="467" type="line"/>
-      <point x="146" y="289" type="line"/>
+      <point x="273" y="507" type="line"/>
+      <point x="325" y="466" type="line"/>
+      <point x="146" y="288" type="line"/>
       <point x="262" y="110" type="line"/>
     </contour>
   </outline>

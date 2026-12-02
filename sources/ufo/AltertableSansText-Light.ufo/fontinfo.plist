@@ -27,7 +27,7 @@
     <key>openTypeHheaLineGap</key>
     <integer>0</integer>
     <key>openTypeNameDescription</key>
-    <string>Original experimental proofing font. Not production-ready.</string>
+    <string>Broad grotesk for interfaces and editorial typography, with open counters and tabular figures.</string>
     <key>openTypeNameLicense</key>
     <string>This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org</string>
     <key>openTypeNameLicenseURL</key>
@@ -80,7 +80,7 @@
         <key>platformID</key>
         <integer>1</integer>
         <key>string</key>
-        <string>1.000;ATBL;AltertableSansText-Light</string>
+        <string>1.001;ATBL;AltertableSansText-Light</string>
       </dict>
       <dict>
         <key>encodingID</key>
@@ -104,7 +104,7 @@
         <key>platformID</key>
         <integer>1</integer>
         <key>string</key>
-        <string>Version 1.000</string>
+        <string>Version 1.001</string>
       </dict>
       <dict>
         <key>encodingID</key>
@@ -128,7 +128,7 @@
         <key>platformID</key>
         <integer>1</integer>
         <key>string</key>
-        <string>Original experimental proofing font. Not production-ready.</string>
+        <string>Broad grotesk for interfaces and editorial typography, with open counters and tabular figures.</string>
       </dict>
       <dict>
         <key>encodingID</key>
@@ -260,7 +260,7 @@
         <key>platformID</key>
         <integer>3</integer>
         <key>string</key>
-        <string>1.000;ATBL;AltertableSansText-Light</string>
+        <string>1.001;ATBL;AltertableSansText-Light</string>
       </dict>
       <dict>
         <key>encodingID</key>
@@ -284,7 +284,7 @@
         <key>platformID</key>
         <integer>3</integer>
         <key>string</key>
-        <string>Version 1.000</string>
+        <string>Version 1.001</string>
       </dict>
       <dict>
         <key>encodingID</key>
@@ -308,7 +308,7 @@
         <key>platformID</key>
         <integer>3</integer>
         <key>string</key>
-        <string>Original experimental proofing font. Not production-ready.</string>
+        <string>Broad grotesk for interfaces and editorial typography, with open counters and tabular figures.</string>
       </dict>
       <dict>
         <key>encodingID</key>
@@ -396,9 +396,9 @@
       </dict>
     </array>
     <key>openTypeNameUniqueID</key>
-    <string>1.000;ATBL;AltertableSansText-Light</string>
+    <string>1.001;ATBL;AltertableSansText-Light</string>
     <key>openTypeNameVersion</key>
-    <string>Version 1.000</string>
+    <string>Version 1.001</string>
     <key>openTypeOS2Selection</key>
     <array>
       <integer>7</integer>
@@ -440,7 +440,7 @@
     <key>versionMajor</key>
     <integer>1</integer>
     <key>versionMinor</key>
-    <integer>0</integer>
+    <integer>1</integer>
     <key>xHeight</key>
     <integer>540</integer>
   </dict>

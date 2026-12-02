@@ -10,16 +10,12 @@
       <point x="129" y="652" type="line"/>
       <point x="56" y="652" type="line"/>
       <point x="56" y="720" type="line"/>
-      <point x="129" y="720" type="line"/>
-      <point x="203" y="720" type="line"/>
       <point x="276" y="720" type="line"/>
       <point x="276" y="652" type="line"/>
       <point x="203" y="652" type="line"/>
       <point x="203" y="68" type="line"/>
       <point x="276" y="68" type="line"/>
       <point x="276" y="0" type="line"/>
-      <point x="203" y="0" type="line"/>
-      <point x="129" y="0" type="line"/>
     </contour>
     <contour>
       <point x="26" y="807" type="line"/>

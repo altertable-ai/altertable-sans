@@ -4,7 +4,7 @@
   <unicode hex="0049"/>
   <outline>
     <contour>
-      <point x="117" y="0" type="line"/>
+      <point x="270" y="0" type="line"/>
       <point x="50" y="0" type="line"/>
       <point x="50" y="79" type="line"/>
       <point x="117" y="79" type="line"/>
@@ -16,8 +16,6 @@
       <point x="203" y="641" type="line"/>
       <point x="203" y="79" type="line"/>
       <point x="270" y="79" type="line"/>
-      <point x="270" y="0" type="line"/>
-      <point x="203" y="0" type="line"/>
     </contour>
   </outline>
 </glyph>

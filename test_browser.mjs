@@ -74,7 +74,7 @@ try {
             const loaded = await document.fonts.load(font);
             if (loaded.length !== 1 || loaded[0].status !== 'loaded') throw new Error(`Face failed: ${font}`);
             context.font = `${style} ${weight} 16px "Proof Sans"`;
-            const nfc = 'Café naïve Ångström Ąą Ęę Ľľ';
+            const nfc = 'Étage · Café naïve Ångström Ąą Ęę Ľľ ğē';
             const nfd = nfc.normalize('NFD');
             const digits = [...'0123456789'].map(c => context.measureText(c).width);
             function numericWidth(text, variant) {

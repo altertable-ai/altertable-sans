@@ -34,7 +34,7 @@ th { font-weight:500; color:var(--muted); }
 </style>
 </head>
 <body><main>
-<header><div><p class="muted">Altertable Sans / interface proof / 0.012</p><h1>Workspace overview</h1></div><button data-fit>New insight</button></header>
+<header><div><p class="muted">Altertable Sans / interface proof / 1.001</p><h1>Workspace overview</h1></div><button data-fit>New insight</button></header>
 <div class="grid"><section><h2>Monthly revenue</h2><div class="metric">€12,345.67</div><p class="muted">+12.5% compared with the previous month</p><p><span class="tag" data-fit>Updated just now</span></p></section>
 <section><h2>Dataset settings</h2><label>Display name<input value="Cœur · Łódź · İstanbul · Știință" aria-label="Display name"></label><label>Identifier<input value="Il1_O0_customer_001" aria-label="Identifier"></label></section></div>
 <section class="scroll"><h2>Latest queries</h2><table><thead><tr><th>Query</th><th>Owner</th><th>Status</th><th class="number">Rows</th><th class="number">Duration</th></tr></thead><tbody>
@@ -43,14 +43,14 @@ th { font-weight:500; color:var(--muted); }
 <tr><td>Retention: first 30 days</td><td>François</td><td>Running</td><td class="number">99,999</td><td class="number">2.40 s</td></tr>
 </tbody></table></section>
 <section><h2>Reading sizes and styles</h2><p class="muted">Proportional figures for text; the table and metrics above use tabular figures. <a href="figure-spacing-proof.html">Compare figure spacing</a>.</p><div id="styles"></div></section>
-<section><h2>Accents and identifiers</h2><span id="identifier-probe" style="font-size:48px;display:inline-block;white-space:nowrap">Il1 O0</span><p style="font-size:24px" class="sample">Il1 O0 rn m · Ąą Ęę Įį Ųų Ľľ ďť · Ģģ Șș Țț ð</p><p id="nfc">Café naïve Ångström — İstanbul, cœur, Łódź.</p><p id="nfd"></p><p class="sample">q&#x301; x&#x308;&#x301; i&#x326;&#x30B; j&#x326;&#x301; į&#x301; į&#x307;&#x301;</p></section>
+<section><h2>Accents and identifiers</h2><span id="identifier-probe" style="font-size:48px;display:inline-block;white-space:nowrap">Il1 O0</span><p style="font-size:24px" class="sample">Il1 O0 rn m · Ąą Ęę Įį Ųų Ľľ ďť · Ģģ Șș Țț ð</p><p id="nfc">Étage · Café naïve Ångström — İstanbul, cœur, Łódź.</p><p id="nfd"></p><p class="sample">q&#x301; x&#x308;&#x301; i&#x326;&#x30B; j&#x326;&#x301; į&#x301; į&#x307;&#x301;</p></section>
 </main><script>
 const weights=[300,400,500,600,700];
 for(const weight of weights) for(const style of ['normal','italic']) {
  const row=document.createElement('div');row.className='weight';
  const label=document.createElement('span');label.className='muted';label.textContent=weight+(style==='italic'?' i':'');
  const text=document.createElement('span');text.className='sample';text.style.cssText=`font-weight:${weight};font-style:${style};font-size:${weight>=600?12:14}px`;
- text.textContent='Minimum revenue · office affinity · Il1 O0 · €1,234.56 · Ąą Ęę Ľľ';
+ text.textContent='Minimum budget · public queue · weekly delivery · office affinity · Il1 O0 · €1,234.56 · Ąą Ęę Ľľ';
  row.append(label,text);document.querySelector('#styles').append(row);
 }
 document.querySelector('#nfd').textContent=document.querySelector('#nfc').textContent.normalize('NFD');

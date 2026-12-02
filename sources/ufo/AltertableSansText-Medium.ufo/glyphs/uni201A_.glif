@@ -1,15 +1,16 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni201A" format="2">
-  <advance width="252"/>
+  <advance width="240"/>
   <unicode hex="201A"/>
   <outline>
     <contour>
-      <point x="49" y="-19" type="line"/>
-      <point x="94" y="71" type="line"/>
-      <point x="94" y="126" type="line"/>
-      <point x="198" y="126" type="line"/>
-      <point x="198" y="50" type="line"/>
-      <point x="143" y="-59" type="line"/>
+      <point x="176" y="113" type="line"/>
+      <point x="176" y="5" type="line"/>
+      <point x="97" y="-96" type="line"/>
+      <point x="58" y="-83" type="line"/>
+      <point x="104" y="0" type="line"/>
+      <point x="64" y="0" type="line"/>
+      <point x="64" y="113" type="line"/>
     </contour>
   </outline>
 </glyph>

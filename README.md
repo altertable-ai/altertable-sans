@@ -4,14 +4,58 @@ An open-source sans-serif typeface for interfaces and the web, with broad
 proportions, open counters, and tabular numerals. Available in five Text weights
 with matching italics, plus a Regular Display style.
 
-**Version 1.000 · Experimental · SIL Open Font License 1.1**
+**Version 1.001 · 11 static styles · SIL Open Font License 1.1**
 
 The family is in active development. You can use and modify it, but expect changes
 to letterforms, spacing, and metrics before a stable release.
 
-![Altertable Sans 1.000 specimen](proofs/v1.000/proof.png)
+![Altertable Sans 1.001 specimen](proofs/v1.001/proof.png)
 
-## Google Fonts engineering update
+## Optical revision in 1.001
+
+The upright `g` has a single-storey bowl and an open, returning descender.
+New Light and Bold masters control the shoulder and tail through the five
+Text weights and Regular Display. The `e` has a narrower bowl and a lighter
+crossbar. In Text Bold its ink width is 502 units, close to the 493-unit `a`,
+and its crossbar is 101 units thick. The same drawing supplies the right
+half of `æ` and `œ`. The lining
+`6` and `9` ease into their diagonal terminals. Straight-sided capitals keep
+consistent bearings from Light through Bold. The `r` has a tighter right
+bearing and separate adjustments before rounds and stems. In Text Regular
+the right bearing is 20 units, with another 20 units of tightening in `ro`.
+
+The pound sign and braces have new joins. The section sign keeps daylight
+through its middle, and the euro and yen retain two distinct bars at Bold.
+Commas have a visible tail at every weight. Acute and grave accents have a
+steeper, tapered cut. Ring accents have a round counter, and acute accents on
+L follow the stem. Kerning now accounts for the two
+different sides of ligatures such as `Æ` and for the height and width of
+accents beside the `f` crown.
+
+The exported fonts and UFOs use editable quadratic Béziers. The Regular
+capital O now has 56 points, including 28 controls. Its previous outline used
+192 on-curve points. The weight progression was proofed in all five uprights and
+all five italics, alongside Regular Display.
+
+Compare [outlines, characters and weights](proofs/v1.001/details.png) and
+[headings, paragraphs, UI labels and numerical tables](proofs/v1.001/interface.png).
+The [word-spacing comparison](proofs/v1.001/word-spacing.png) shows “Étage” and
+“through” before and after the final drawing and spacing pass.
+The [Étage comparison](proofs/v1.001/etage.png) shows the revised `g` and `e`
+at heading and reading sizes on light and dark backgrounds.
+The [lowercase comparison](proofs/v1.001/lowercase.png) shows how the round
+letters sit beside `e` in “public budget” and “booked rooms.” In Text Bold the
+ink widths of `b d p q` went from 542 to 518 units. The `o` went from 542 to 520.
+The joins in `h m n u` have more clearance, the spine of `s` is lighter,
+and `j` and `y` descend to within three units of `p`. The
+[family word proof](proofs/v1.001/lowercase-words.png) sets all 26 basic
+lowercase letters in words on both backgrounds in all 11 styles. The
+[extended lowercase proof](proofs/v1.001/lowercase-latin.png) covers the full
+encoded lowercase repertoire, including the micro sign and ordinals in context.
+The [glyph sheets](proofs/v1.001/glyphs/) include all 434 glyphs in each style,
+including combining marks and unencoded alternates.
+
+## Google Fonts engineering update in 1.000
 
 Version 1.000 adds the missing Latin Core characters, Welsh and additional Latin
 letters, fixes metadata and style linking, and exports editable UFO sources.
@@ -52,10 +96,9 @@ No build step is required to use the included fonts.
 | Display | Regular | 400 | ✓ | — |
 
 Text has more spacing and slightly stronger strokes than Display. Capital I
-has crossbars, lowercase l has an exit stroke, and zero has a dot. Heavy a/g
-bowls have optical corrections, and heavy/italic f pairs have separate spacing. Italics use a
-10° inclination with distinct single-storey `a` and `g` forms. All styles are
-static fonts; there is no variable font yet.
+has crossbars, lowercase l has an exit stroke, and zero has a dot. The uprights
+pair a double-storey `a` with a single-storey `g`. The italics have their own
+single-storey `a` and `g` drawings and a 10° inclination. All styles are static.
 
 ## Use on the web
 
@@ -164,8 +207,8 @@ On Windows, activate the environment with `.venv\Scripts\Activate.ps1` in
 PowerShell instead of `source`.
 
 The build writes TTF and WOFF2 files plus the coverage manifest into `fonts/`.
-Verification checks character coverage, font metadata, metrics, contours,
-clipping, kerning, and byte-identical rebuilds. GitHub Actions runs the build,
+Verification checks character coverage, font metadata, metrics, curved contours,
+clipping, every compiled kerning pair, and byte-identical rebuilds. GitHub Actions runs the build,
 verification, and proof renderers on each push and pull request. The CI matrix
 also loads the WOFF2 fonts in Chromium, Firefox, and WebKit on Linux, macOS, and
 Windows, checking all Text weights/italics, canonical shaping, tabular numbers,
@@ -174,6 +217,19 @@ Screenshots and measured widths are uploaded as workflow artifacts.
 A separate CI job compiles the checked-in UFOs with Fontmake and compares their
 outlines, metrics, coverage, and shaping with the distribution.
 The tested font distribution is also uploaded as the `font-distribution` artifact.
+
+To reproduce the matched optical comparisons with the original 1.000 binaries,
+run these commands from the checkout using the build environment above.
+
+```sh
+baseline_dir=$(mktemp -d)
+git archive 9cd81ca fonts | tar -x -C "$baseline_dir"
+python proof_optical.py --before "$baseline_dir/fonts" --out proofs/v1.001 --atlas
+```
+
+Pass intermediate font directories with `--word-before` for the spacing proof,
+`--etage-before` for the `g` and `e` comparison, and `--lowercase-before` for
+the lowercase word comparison.
 
 ### Google Fonts readiness
 
@@ -201,17 +257,13 @@ for family in Text Display; do
 done
 ```
 
-FontBakery returns a nonzero status for failing checks. Review failures, warnings,
-errors, and skipped checks; a passing report alone does not establish readiness.
-The repaired fonts pass the profile without failing checks. Warnings still need
-review: the project vendor ID `ATBL` is not registered with Microsoft; Google
-Fonts subset definitions omit some supported marks and symbols; contour-count
-and caron checks include design heuristics. Outline warnings for pinched joins,
-colliding per-mille circles, and near-axis curve terminals have been repaired
-in the source drawings and curve expansion, with dedicated regressions.
-No checks are excluded to hide
-these results. Metadata/catalog checks that need a `google/fonts` submission
-directory are skipped in this upstream repository. Before submission, complete
+The 1.001 Text and Display reports contain zero failures, errors or fatal
+results. Eight advisory checks remain across the family. Three flag points
+near alignment zones, nearly collinear vectors and short segments. Three concern contour
+counts, caron forms and the encoded soft hyphen. The remaining two concern
+Google Fonts subset coverage and the unregistered `ATBL` vendor ID.
+The profile skips catalog checks that require a `google/fonts` submission
+directory. Before submission, complete
 the catalog metadata and designer attribution with the Google Fonts team, sign
 the contributor agreement, and confirm the remaining design-review items.
 Follow the [Google Fonts onboarding guide](https://googlefonts.github.io/gf-guide/onboarding.html)
@@ -266,9 +318,12 @@ python3.12 -m venv /tmp/altertable-ufo-build
 /tmp/altertable-ufo-build/bin/python sources/build.py --output-dir /tmp/altertable-ufo-fonts
 ```
 
-The generator expands original centerlines into flattened outlines. UFO export
-makes those outlines editable in standard font editors; it does not convert
-them into Bézier masters or a variable font.
+The generator expands the original centerlines and interpolates filled masters
+for the lowercase bowls, shoulders, hooks and diagonals. It fits quadratic
+Béziers to the unrounded boundaries,
+preserving straight edges, corners and extrema before rounding to the
+TrueType grid. The UFOs store the same on-curve points and control points as
+the distribution fonts.
 
 ## Contributing
 
@@ -280,10 +335,9 @@ For drawing or spacing changes, edit the sources, rebuild the fonts, run
 `verify.py`, and include before-and-after specimens at both text and display
 sizes. Include regenerated font files and the coverage manifest with your change.
 
-Current priorities are optical refinement, broader Latin coverage, further
-language-specific refinement, improved curve outlines, hinting, and cross-platform rendering.
-The weights and italics still need individual refinement; passing the automated
-checks does not establish production readiness.
+Current priorities include broader Latin coverage, language-specific refinement,
+hinting and cross-platform rendering. The shipped styles use unhinted outlines
+with TrueType dropout control.
 
 ## Design notes
 

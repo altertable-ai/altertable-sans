@@ -10,16 +10,16 @@
       <point x="61" y="134" type="line"/>
       <point x="61" y="217" type="line"/>
       <point x="211" y="217" type="line"/>
-      <point x="211" y="430" type="line"/>
-      <point x="61" y="430" type="line"/>
-      <point x="61" y="513" type="line"/>
-      <point x="211" y="513" type="line"/>
+      <point x="211" y="429" type="line"/>
+      <point x="61" y="429" type="line"/>
+      <point x="61" y="511" type="line"/>
+      <point x="211" y="511" type="line"/>
       <point x="211" y="760" type="line"/>
       <point x="301" y="760" type="line"/>
-      <point x="301" y="513" type="line"/>
-      <point x="451" y="513" type="line"/>
-      <point x="451" y="430" type="line"/>
-      <point x="301" y="430" type="line"/>
+      <point x="301" y="511" type="line"/>
+      <point x="451" y="511" type="line"/>
+      <point x="451" y="429" type="line"/>
+      <point x="301" y="429" type="line"/>
       <point x="301" y="217" type="line"/>
       <point x="451" y="217" type="line"/>
       <point x="451" y="134" type="line"/>

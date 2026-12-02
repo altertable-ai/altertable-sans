@@ -7,15 +7,15 @@
       <point x="148" y="124" type="line"/>
       <point x="104" y="165" type="line"/>
       <point x="266" y="310" type="line"/>
-      <point x="104" y="455" type="line"/>
-      <point x="148" y="497" type="line"/>
-      <point x="311" y="351" type="line"/>
-      <point x="474" y="497" type="line"/>
-      <point x="518" y="455" type="line"/>
+      <point x="104" y="454" type="line"/>
+      <point x="148" y="495" type="line"/>
+      <point x="311" y="350" type="line"/>
+      <point x="474" y="495" type="line"/>
+      <point x="518" y="454" type="line"/>
       <point x="356" y="310" type="line"/>
       <point x="518" y="165" type="line"/>
       <point x="474" y="124" type="line"/>
-      <point x="311" y="270" type="line"/>
+      <point x="311" y="269" type="line"/>
     </contour>
   </outline>
 </glyph>

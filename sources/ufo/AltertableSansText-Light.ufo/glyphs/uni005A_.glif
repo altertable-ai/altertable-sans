@@ -4,7 +4,7 @@
   <unicode hex="005A"/>
   <outline>
     <contour>
-      <point x="80" y="0" type="line"/>
+      <point x="542" y="0" type="line"/>
       <point x="72" y="0" type="line"/>
       <point x="72" y="5" type="line"/>
       <point x="50" y="16" type="line"/>
@@ -14,8 +14,6 @@
       <point x="450" y="652" type="line"/>
       <point x="72" y="652" type="line"/>
       <point x="72" y="720" type="line"/>
-      <point x="493" y="720" type="line"/>
-      <point x="533" y="720" type="line"/>
       <point x="542" y="720" type="line"/>
       <point x="542" y="715" type="line"/>
       <point x="564" y="704" type="line"/>
@@ -24,8 +22,6 @@
       <point x="531" y="652" type="line"/>
       <point x="164" y="68" type="line"/>
       <point x="542" y="68" type="line"/>
-      <point x="542" y="0" type="line"/>
-      <point x="121" y="0" type="line"/>
     </contour>
   </outline>
 </glyph>
