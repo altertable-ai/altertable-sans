@@ -5,14 +5,14 @@
   <outline>
     <contour>
       <point x="244" y="720" type="line"/>
-      <point x="201" y="473" type="line"/>
-      <point x="83" y="473" type="line"/>
+      <point x="200" y="471" type="line"/>
+      <point x="82" y="471" type="line"/>
       <point x="126" y="720" type="line"/>
     </contour>
     <contour>
       <point x="414" y="720" type="line"/>
-      <point x="371" y="473" type="line"/>
-      <point x="253" y="473" type="line"/>
+      <point x="370" y="471" type="line"/>
+      <point x="252" y="471" type="line"/>
       <point x="296" y="720" type="line"/>
     </contour>
   </outline>

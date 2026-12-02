@@ -6,8 +6,8 @@
     <contour>
       <point x="62" y="720" type="line"/>
       <point x="180" y="720" type="line"/>
-      <point x="180" y="473" type="line"/>
-      <point x="62" y="473" type="line"/>
+      <point x="180" y="471" type="line"/>
+      <point x="62" y="471" type="line"/>
     </contour>
   </outline>
 </glyph>

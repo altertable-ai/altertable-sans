@@ -9,7 +9,7 @@
       <point x="794" y="532" type="line"/>
       <point x="548" y="0" type="line"/>
       <point x="497" y="0" type="line"/>
-      <point x="411" y="392" type="line"/>
+      <point x="410" y="391" type="line"/>
       <point x="186" y="0" type="line"/>
       <point x="134" y="0" type="line"/>
       <point x="76" y="532" type="line"/>
@@ -17,14 +17,14 @@
       <point x="149" y="540" type="line"/>
       <point x="192" y="143" type="line"/>
       <point x="420" y="540" type="line"/>
-      <point x="454" y="540" type="line"/>
+      <point x="453" y="540" type="line"/>
       <point x="541" y="143" type="line"/>
     </contour>
     <contour>
-      <point x="366" y="618" type="line"/>
-      <point x="524" y="718" type="line"/>
-      <point x="546" y="685" type="line"/>
-      <point x="389" y="585" type="line"/>
+      <point x="566" y="750" type="line"/>
+      <point x="401" y="585" type="line"/>
+      <point x="355" y="585" type="line"/>
+      <point x="496" y="750" type="line"/>
     </contour>
   </outline>
 </glyph>

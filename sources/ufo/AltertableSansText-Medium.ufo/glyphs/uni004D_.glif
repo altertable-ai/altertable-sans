@@ -1,21 +1,21 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni004D" format="2">
-  <advance width="862"/>
+  <advance width="876"/>
   <unicode hex="004D"/>
   <outline>
     <contour>
-      <point x="431" y="230" type="line"/>
-      <point x="700" y="719" type="line"/>
-      <point x="807" y="719" type="line"/>
-      <point x="807" y="0" type="line"/>
-      <point x="705" y="0" type="line"/>
-      <point x="705" y="521" type="line"/>
-      <point x="431" y="22" type="line"/>
-      <point x="157" y="521" type="line"/>
-      <point x="157" y="0" type="line"/>
-      <point x="55" y="0" type="line"/>
-      <point x="55" y="719" type="line"/>
-      <point x="162" y="719" type="line"/>
+      <point x="438" y="232" type="line"/>
+      <point x="706" y="720" type="line"/>
+      <point x="815" y="720" type="line"/>
+      <point x="815" y="0" type="line"/>
+      <point x="711" y="0" type="line"/>
+      <point x="711" y="517" type="line"/>
+      <point x="438" y="20" type="line"/>
+      <point x="165" y="517" type="line"/>
+      <point x="165" y="0" type="line"/>
+      <point x="61" y="0" type="line"/>
+      <point x="61" y="720" type="line"/>
+      <point x="170" y="720" type="line"/>
     </contour>
   </outline>
 </glyph>

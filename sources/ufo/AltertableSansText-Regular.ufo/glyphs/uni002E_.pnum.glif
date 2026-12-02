@@ -1,12 +1,12 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni002E.pnum" format="2">
-  <advance width="190"/>
+  <advance width="201"/>
   <outline>
     <contour>
-      <point x="140" y="0" type="line"/>
       <point x="50" y="0" type="line"/>
-      <point x="50" y="122" type="line"/>
-      <point x="140" y="122" type="line"/>
+      <point x="50" y="101" type="line"/>
+      <point x="151" y="101" type="line"/>
+      <point x="151" y="0" type="line"/>
     </contour>
   </outline>
 </glyph>

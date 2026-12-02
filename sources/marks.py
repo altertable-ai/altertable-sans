@@ -3,13 +3,14 @@ import math
 import unicodedata
 from shapely import affinity
 from shapely.ops import unary_union
-from shapely.geometry import LineString, Point, box
+from shapely.geometry import LineString, Point, Polygon, box
 from sources.glyphs import ACCENTS
 
 MARK_PATHS = ACCENTS | {
+    '\u0300': None, '\u0301': None,
     '\u0304': 'M-140 650 H140',
     '\u0306': 'M-135 700 C-115 570 115 570 135 700',
-    '\u0307': 'M0 620 V700',
+    '\u0307': None, '\u0308': None, '\u030a': None,  # constructed at each weight
     '\u030b': 'M-140 600 L-40 730 M40 600 L140 730',
     '\u0326': 'M20 -35 V-90 L-25 -165',
     # A vertical entry joins baseline stems without a diagonal hairline wedge.
@@ -36,9 +37,12 @@ def normalized_mark(path, outline, stroke, below=False, attached=False):
     return affinity.translate(form, xoff=-center, yoff=-y1 if below else -y0)
 
 
-def base_anchor(width, form, kind):
+def base_anchor(width, form, kind, base=''):
     x0, y0, x1, y1 = form.bounds
     if kind == 'top':
+        if base in {'L', 'l', 'ł', 't', 'i', 'j', 'ı', 'ȷ', 'į.nodot'}:
+            crown = form.intersection(LineString([(x0-1, y1-5), (x1+1, y1-5)]))
+            return (crown.centroid.x, y1+GAP)
         return ((x0+x1)/2, y1+GAP)
     if kind == 'ogonek':
         # Bury the vertical entry inside the lower-right ink. The deeper overlap
@@ -52,7 +56,22 @@ def base_anchor(width, form, kind):
 def add_accents(drawings, outline, stroke):
     marks = {c: normalized_mark(p, outline, stroke, mark_class(c) != 'top',
                                 mark_class(c) in ('cedilla', 'ogonek'))
-             for c, p in MARK_PATHS.items()}
+             for c, p in MARK_PATHS.items() if p}
+    height = round(147 + .24*stroke)
+    run = round(.68*height)
+    toe, crown = round(11+.47*stroke), round(20+.68*stroke)
+    acute = Polygon([(0, 0), (toe, 0), (run+crown, height), (run, height)])
+    acute = affinity.translate(acute, xoff=-acute.centroid.x)
+    marks['\u0301'] = acute
+    marks['\u0300'] = affinity.scale(acute, xfact=-1, origin=(0, 0))
+    radius = round((137 + .30*stroke)/2)
+    center = Point(0, radius)
+    marks['\u030a'] = center.buffer(radius, quad_segs=24).difference(
+        center.buffer(radius-round(14+.22*stroke), quad_segs=24))
+    side = round(23 + stroke*.53)
+    dot = box(-side/2, 0, side/2, side)
+    marks['\u0307'] = dot
+    marks['\u0308'] = unary_union([affinity.translate(dot, xoff=x) for x in (-89, 89)])
     # Below-base commas need the compact proportions of a diacritic, rather
     # than the height of a punctuation comma. This also keeps stacks legible.
     comma = marks['\u0326']
@@ -73,7 +92,7 @@ def add_accents(drawings, outline, stroke):
             form = drawings['ı' if base == 'i' else 'ȷ'][1]
         mark = marks[accent]
         kind = mark_class(accent)
-        x, y = base_anchor(width, form, kind)
+        x, y = base_anchor(width, form, kind, base)
         if char in 'ďťľĽ':
             # Slovak/Czech use a raised comma to the right of these stems.
             mark = normalized_mark('M20 160 V95 L-20 15', outline, stroke)
@@ -133,7 +152,7 @@ def features(drawings, compositions, italic, tracking, name):
     for char, (width, form) in drawings.items():
         if (not unicodedata.category(char[0]).startswith('L') and char != '◌') or form.is_empty:
             continue
-        anchors = ' '.join(f'{anchor(*base_anchor(width, form, kind))} mark @MC_{kind}'
+        anchors = ' '.join(f'{anchor(*base_anchor(width, form, kind, char))} mark @MC_{kind}'
                            for kind in ['top', 'bottom', 'cedilla', 'ogonek'])
         lines.append(f'pos base {name(char)} {anchors};')
     lines.append('} mark;')

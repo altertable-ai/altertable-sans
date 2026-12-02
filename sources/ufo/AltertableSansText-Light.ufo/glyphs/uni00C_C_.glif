@@ -10,22 +10,18 @@
       <point x="129" y="652" type="line"/>
       <point x="56" y="652" type="line"/>
       <point x="56" y="720" type="line"/>
-      <point x="129" y="720" type="line"/>
-      <point x="203" y="720" type="line"/>
       <point x="276" y="720" type="line"/>
       <point x="276" y="652" type="line"/>
       <point x="203" y="652" type="line"/>
       <point x="203" y="68" type="line"/>
       <point x="276" y="68" type="line"/>
       <point x="276" y="0" type="line"/>
-      <point x="203" y="0" type="line"/>
-      <point x="129" y="0" type="line"/>
     </contour>
     <contour>
-      <point x="110" y="898" type="line"/>
-      <point x="250" y="798" type="line"/>
-      <point x="222" y="765" type="line"/>
-      <point x="82" y="865" type="line"/>
+      <point x="73" y="930" type="line"/>
+      <point x="143" y="930" type="line"/>
+      <point x="255" y="765" type="line"/>
+      <point x="209" y="765" type="line"/>
     </contour>
   </outline>
 </glyph>

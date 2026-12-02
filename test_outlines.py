@@ -6,7 +6,7 @@ from fontTools.ttLib import TTFont
 from test_latin import contours
 from build import FlattenPen, outline
 from fontTools.svgLib.path import parse_path
-from sources.glyphs import GLYPHS, PATH_WEIGHTS
+from sources.glyphs import GLYPHS
 
 
 class OutlineValidity(unittest.TestCase):
@@ -18,9 +18,9 @@ class OutlineValidity(unittest.TestCase):
         self.assertEqual(points[-2][1], points[-1][1])
 
     def test_y_tail_has_vertical_cut(self):
-        # The horizontal tangent at the end of y needs a vertical butt cap.
+        # The returning hook is cut vertically in both masters and between them.
         for stroke in (74, 86, 90, 104, 118, 132):
-            form = outline(GLYPHS['y'][1], stroke, PATH_WEIGHTS['y'])
+            form = outline(GLYPHS['y'][1], stroke)
             points = list(form.exterior.coords)
             tail = [(a, b) for a, b in zip(points, points[1:])
                     if a[1] < 0 and b[1] < 0 and abs(a[1]-b[1]) > 50

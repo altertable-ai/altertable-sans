@@ -22,14 +22,12 @@
       <point x="177" y="79" type="line"/>
       <point x="545" y="79" type="line"/>
       <point x="545" y="0" type="line"/>
-      <point x="127" y="0" type="line"/>
-      <point x="79" y="0" type="line"/>
     </contour>
     <contour>
-      <point x="223" y="804" type="line"/>
-      <point x="363" y="904" type="line"/>
-      <point x="396" y="865" type="line"/>
-      <point x="256" y="765" type="line"/>
+      <point x="408" y="933" type="line"/>
+      <point x="267" y="765" type="line"/>
+      <point x="216" y="765" type="line"/>
+      <point x="330" y="933" type="line"/>
     </contour>
   </outline>
 </glyph>

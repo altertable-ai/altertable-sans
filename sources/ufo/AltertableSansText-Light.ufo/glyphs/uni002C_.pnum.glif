@@ -1,14 +1,15 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uni002C.pnum" format="2">
-  <advance width="221"/>
+  <advance width="192"/>
   <outline>
     <contour>
-      <point x="50" y="-45" type="line"/>
-      <point x="97" y="55" type="line"/>
-      <point x="97" y="117" type="line"/>
-      <point x="171" y="117" type="line"/>
-      <point x="171" y="41" type="line"/>
-      <point x="118" y="-72" type="line"/>
+      <point x="142" y="88" type="line"/>
+      <point x="142" y="5" type="line"/>
+      <point x="81" y="-96" type="line"/>
+      <point x="50" y="-83" type="line"/>
+      <point x="86" y="0" type="line"/>
+      <point x="54" y="0" type="line"/>
+      <point x="54" y="88" type="line"/>
     </contour>
   </outline>
 </glyph>

@@ -7,6 +7,7 @@ from build import outline, TEXT_STYLES
 from sources.glyphs import GLYPHS, EXTRA, PATH_WEIGHTS
 from sources.latin import LATIN, extend_latin
 from sources.marks import add_accents
+from sources.punctuation import add_punctuation
 
 
 def corner_angles(form):
@@ -26,6 +27,7 @@ def corner_angles(form):
 def drawings_at(stroke):
     drawings = {char: (width, outline(path, stroke, PATH_WEIGHTS.get(char, ())))
                 for char, (width, path) in (GLYPHS | EXTRA | LATIN).items()}
+    add_punctuation(drawings, stroke)
     extend_latin(drawings, outline, stroke)
     add_accents(drawings, outline, stroke)
     return drawings

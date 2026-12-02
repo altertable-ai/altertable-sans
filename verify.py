@@ -1,28 +1,46 @@
 """Check prototype coverage, metrics, contours, packaging, and repeatability."""
 from hashlib import sha256
+from functools import lru_cache
 from pathlib import Path
 import subprocess
 import sys
 
 from fontTools.ttLib import TTFont
 import uharfbuzz as hb
-from shapely.geometry import LineString, Polygon
-from shapely.ops import unary_union
+from shapely.geometry import GeometryCollection, LineString
+from proof_geometry import contours
 from shapely.affinity import translate
 from sources.spacing import kerning_for_style
 import string
 import json
 
-def glyph_geometry(font, char):
-    glyph = font['glyf'][font.getBestCmap()[ord(char)]]
-    coordinates, endpoints, _ = glyph.getCoordinates(font['glyf'])
-    outer, counters = [], []
-    start = 0
-    for end in endpoints:
-        polygon = Polygon(coordinates[start:end + 1])
-        (counters if polygon.exterior.is_ccw else outer).append(polygon)
-        start = end + 1
-    return unary_union(outer).difference(unary_union(counters)), len(counters)
+def glyph_geometry(font, name):
+    rings = contours(font, name)
+    ink = GeometryCollection()
+    for ring in rings:
+        ink = ink.symmetric_difference(ring)
+    return ink, sum(ring.exterior.is_ccw for ring in rings)
+
+
+def verify_pair_clearance(font):
+    @lru_cache(maxsize=None)
+    def ink(name):
+        return glyph_geometry(font, name)[0]
+
+    layout = font['GPOS'].table
+    kern, = (r.Feature for r in layout.FeatureList.FeatureRecord if r.FeatureTag == 'kern')
+    count = 0
+    for i in kern.LookupListIndex:
+        for table in layout.LookupList.Lookup[i].SubTable:
+            for left, pair_set in zip(table.Coverage.glyphs, table.PairSet):
+                for pair in pair_set.PairValueRecord:
+                    right = pair.SecondGlyph
+                    origin = font['hmtx'][left][0] + pair.Value1.XAdvance
+                    if font['glyf'][left].xMax >= origin + font['glyf'][right].xMin:
+                        overlap = ink(left).intersection(translate(ink(right), xoff=origin))
+                        assert overlap.area < .5, f'{left}/{right}: kerned outlines collide'
+                    count += 1
+    return count
 
 
 ROOT = Path(__file__).resolve().parent
@@ -71,23 +89,22 @@ for path in fonts:
             assert glyph.xMin == font['hmtx'][name][1], f'{name}: incorrect left bearing'
     if italic:
         for char in 'ag':
-            shape, counters = glyph_geometry(font, char)
+            shape, counters = glyph_geometry(font, cmap[ord(char)])
             assert counters == 1, f'{char}: italic alternate must retain one open counter'
         assert font['glyf'][cmap[ord('f')]].yMin < 0, 'Italic f needs a descender'
         assert font['hmtx'][cmap[ord('l')]][0] < 400, 'Italic l exit stroke must not extrapolate'
         assert ascender.xMax - ascender.xMin < 400, 'Italic l is unexpectedly wide'
     else:
-        shape, counters = glyph_geometry(font, 'g')
-        assert counters == 2, 'The double-storey g must retain two counters'
+        shape, counters = glyph_geometry(font, cmap[ord('g')])
+        assert counters == 1, 'The upright g must have a single-storey bowl'
         center = shape.intersection(LineString([(280, -280), (280, 600)]))
         strokes = sorted((part.bounds[1], part.bounds[3]) for part in center.geoms)
-        assert len(strokes) == 4, 'Expected top and bottom strokes for both g bowls'
-        waist = strokes[2][0] - strokes[1][1]
-        assert waist >= 60, f'g waist collapses at reading sizes: {waist:.1f} units'
-        print(f'PASS {path.name}: g has two counters and a {waist:.1f}-unit open waist')
+        assert len(strokes) == 3, 'Expected the bowl and returning tail of the upright g'
+        opening = strokes[1][0] - strokes[0][1]
+        assert opening >= 105, f'g tail closes against the bowl: {opening:.1f} units'
+        print(f'PASS {path.name}: single-storey g has a {opening:.1f}-unit tail opening')
     if path.suffix == '.ttf':
         shaping_font = hb.Font(hb.Face(path.read_bytes()))
-        shapes = {c: glyph_geometry(font, c)[0] for c in set(''.join(kerning))}
         for pair, adjustment in kerning.items():
             left, right = pair
             left_advance = font['hmtx'][cmap[ord(left)]][0]
@@ -98,8 +115,6 @@ for path in fonts:
             hb.shape(shaping_font, buffer, {'kern': True})
             actual = sum(position.x_advance for position in buffer.glyph_positions)
             assert actual == left_advance + right_advance + adjustment, f'{pair}: incorrect kerning'
-            overlap = shapes[left].intersection(translate(shapes[right], xoff=left_advance + adjustment))
-            assert overlap.area < 0.5, f'{pair}: kerned outlines collide'
         for pair, adjustment in {'ÁV': kerning['AV'], 'Tó': kerning['To'], 'Yé': kerning['Ye']}.items():
             buffer = hb.Buffer()
             buffer.add_str(pair)
@@ -108,7 +123,10 @@ for path in fonts:
             actual = sum(position.x_advance for position in buffer.glyph_positions)
             expected = sum(font['hmtx'][cmap[ord(c)]][0] for c in pair) + adjustment
             assert actual == expected, f'{pair}: accented kerning was not propagated'
-        print(f'PASS {len(kerning)} seed pairs: shaping values and no outline collisions')
+        count = verify_pair_clearance(font)
+        expected = next(row for row in manifest if path.stem == f"AltertableSans{row['style']}-{row['name']}")
+        assert count == expected['kerning_pairs']
+        print(f'PASS {len(kerning)} seed shaping values, {count} collision-free compiled kerning pairs')
     print(f'PASS {path.name}: coverage, metrics, contours, licensing, kerning table')
 
 before = {p.name: sha256(p.read_bytes()).hexdigest() for p in fonts}

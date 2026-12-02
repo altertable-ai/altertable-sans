@@ -3,7 +3,7 @@ from fontTools.otlLib.builder import buildStatTable
 from fontTools.ttLib import newTable
 from fontTools.ttLib.tables.ttProgram import Program
 
-VERSION = '1.000'
+VERSION = '1.001'
 PROJECT_URL = 'https://github.com/altertable-ai/altertable-sans'
 COPYRIGHT = f'Copyright 2026 The Altertable Sans Project Authors ({PROJECT_URL})'
 

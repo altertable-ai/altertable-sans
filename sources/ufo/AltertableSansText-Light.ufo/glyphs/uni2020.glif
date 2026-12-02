@@ -4,18 +4,18 @@
   <unicode hex="2020"/>
   <outline>
     <contour>
-      <point x="451" y="512" type="line"/>
-      <point x="451" y="444" type="line"/>
-      <point x="293" y="444" type="line"/>
+      <point x="451" y="511" type="line"/>
+      <point x="451" y="443" type="line"/>
+      <point x="293" y="443" type="line"/>
       <point x="293" y="-58" type="line"/>
       <point x="219" y="-58" type="line"/>
-      <point x="219" y="444" type="line"/>
-      <point x="61" y="444" type="line"/>
-      <point x="61" y="512" type="line"/>
-      <point x="219" y="512" type="line"/>
+      <point x="219" y="443" type="line"/>
+      <point x="61" y="443" type="line"/>
+      <point x="61" y="511" type="line"/>
+      <point x="219" y="511" type="line"/>
       <point x="219" y="760" type="line"/>
       <point x="293" y="760" type="line"/>
-      <point x="293" y="512" type="line"/>
+      <point x="293" y="511" type="line"/>
     </contour>
   </outline>
 </glyph>

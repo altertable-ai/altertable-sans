@@ -5,12 +5,12 @@
   <outline>
     <contour>
       <point x="39" y="309" type="line"/>
-      <point x="297" y="499" type="line"/>
-      <point x="337" y="450" type="line"/>
-      <point x="192" y="343" type="line"/>
-      <point x="606" y="343" type="line"/>
-      <point x="498" y="450" type="line"/>
-      <point x="556" y="499" type="line"/>
+      <point x="297" y="498" type="line"/>
+      <point x="337" y="448" type="line"/>
+      <point x="193" y="343" type="line"/>
+      <point x="605" y="343" type="line"/>
+      <point x="498" y="448" type="line"/>
+      <point x="556" y="498" type="line"/>
       <point x="747" y="309" type="line"/>
       <point x="489" y="119" type="line"/>
       <point x="448" y="168" type="line"/>

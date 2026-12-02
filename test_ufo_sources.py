@@ -89,7 +89,7 @@ class UFOSourcesTest(unittest.TestCase):
         sources = sorted(Path('sources/ufo').glob('*.ufo'))
         self.assertEqual(len(sources), 11)
         texts = ['AVATAR To Wa 0123456789', 'A\u0301 a\u0308\u0301 fi ffi',
-                 'ÁçÉøÞ ÐŁŒ ß ¹₂₃']
+                 'ÁçÉøÞ ÐŁŒ ß ¹₂₃', 'Étage · through · ġğǥ · œuvre']
         with tempfile.TemporaryDirectory() as directory:
             for source in sources:
                 original_path = Path('fonts') / source.with_suffix('.ttf').name
